@@ -16,8 +16,13 @@ func New(opts Options) (*Client, error) {
 		return nil, err
 	}
 
+	ingestAddress, err := resolveIngestAddress(resolved.IngestAddress)
+	if err != nil {
+		return nil, err
+	}
+
 	buffer := newLogBuffer(resolved.QueueCapacity)
-	apiClient := newIngestAPIClient(resolved)
+	apiClient := newIngestAPIClient(resolved, ingestAddress)
 	dispatcher := newLogDispatcher(buffer, apiClient, resolved)
 	logger := &defaultLogger{buffer: buffer, dispatcher: dispatcher}
 
