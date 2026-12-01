@@ -5,8 +5,6 @@ import (
 	"time"
 )
 
-const ingestBaseAddress = "https://pinqloq-external-api.pinqponq.io"
-
 const (
 	defaultBulkPath      = "api/client-logs/bulk"
 	defaultBatchSize     = 200
@@ -25,6 +23,13 @@ type Options struct {
 	QueueCapacity         int
 	HTTPTimeout           time.Duration
 	AppVersionName        string
+
+	// IngestAddress is the address of the server that receives the logs. Leave it nil to use the
+	// Pinqloq cloud, and set it only for a self-hosted server. It must be an http or https address
+	// without a path, and the Pinqloq cloud address must use https. With any other value, including
+	// a pointer to an empty string, New returns an error. Use http only on a trusted internal
+	// network, because http does not encrypt the secret key and the logs.
+	IngestAddress *string
 }
 
 func resolveOptions(opts Options) (Options, error) {

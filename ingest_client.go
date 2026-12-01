@@ -46,10 +46,10 @@ type ingestAPIClient struct {
 	nextHTTPWarning time.Time
 }
 
-func newIngestAPIClient(options Options) *ingestAPIClient {
+func newIngestAPIClient(options Options, ingestAddress string) *ingestAPIClient {
 	return &ingestAPIClient{
 		options:    options,
-		url:        fmt.Sprintf("%s/%s", ingestBaseAddress, strings.TrimLeft(options.BulkPath, "/")),
+		url:        fmt.Sprintf("%s/%s", ingestAddress, strings.TrimLeft(options.BulkPath, "/")),
 		httpClient: &http.Client{Timeout: options.HTTPTimeout},
 	}
 }

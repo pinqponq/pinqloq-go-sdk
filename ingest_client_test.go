@@ -29,8 +29,7 @@ func withTestServer(t *testing.T, handler http.HandlerFunc) (*ingestAPIClient, *
 	server := httptest.NewServer(handler)
 	t.Cleanup(server.Close)
 
-	client := newIngestAPIClient(Options{SecretKey: "sk_test", APILogsCollectionName: "app_logs", BulkPath: "api/client-logs/bulk", HTTPTimeout: 2 * time.Second})
-	client.url = server.URL + "/api/client-logs/bulk"
+	client := newIngestAPIClient(Options{SecretKey: "sk_test", APILogsCollectionName: "app_logs", BulkPath: "api/client-logs/bulk", HTTPTimeout: 2 * time.Second}, server.URL)
 	return client, server
 }
 
@@ -142,8 +141,7 @@ func TestIngestClientUnauthorized(t *testing.T) {
 }
 
 func TestIngestClientNetworkError(t *testing.T) {
-	client := newIngestAPIClient(Options{SecretKey: "sk", HTTPTimeout: 200 * time.Millisecond})
-	client.url = "http://127.0.0.1:1/unreachable"
+	client := newIngestAPIClient(Options{SecretKey: "sk", HTTPTimeout: 200 * time.Millisecond}, "http://127.0.0.1:1")
 
 	var failErr *LogError
 	item := newTestQueuedLog("a", "", nil, func(entry LogEntry, err *LogError) { failErr = err })

@@ -72,6 +72,34 @@ The middleware captures the HTTP method, path, and status code as searchable met
 request body, response body, request headers, and response headers go to the log detail as
 `InputJson`, `OutputJson`, `RequestHeaders`, and `ResponseHeaders`. Bodies are truncated at 32 KB.
 
+## Self-Hosted Server
+
+By default, the SDK sends logs to the Pinqloq cloud. If you use the cloud, you do not need this
+setting. If your company runs its own Pinqloq server, set `IngestAddress` to the address of its
+ingest server:
+
+```go
+ingestAddress := os.Getenv("PINQLOQ_INGEST_ADDRESS")
+
+pinqloqClient, err := pinqloq.New(pinqloq.Options{
+	SecretKey:     os.Getenv("PINQLOQ_SECRET_KEY"),
+	IngestAddress: &ingestAddress,
+})
+if err != nil {
+	panic(err)
+}
+```
+
+- `IngestAddress` is a pointer. `nil` means the Pinqloq cloud. An empty address is an error. So if
+  the environment variable in this example is missing, the logs do not go to the cloud.
+- Use an address without a path, for example `https://logs.example.com`. You can add a port.
+- An IP address or a name on your internal network also works, for example `http://10.0.0.5:5010`.
+- Use `http` only on an internal network that you trust. With `http`, the secret key and the logs
+  are not encrypted on the network. Use `https` everywhere else.
+- The Pinqloq cloud address must use `https`.
+- If the address is not valid, `New` returns an error. The SDK does not send the logs to the cloud
+  instead.
+
 ## Manual Logging
 
 Call `Enqueue` directly on the client to send structured application events:

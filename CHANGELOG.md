@@ -5,6 +5,20 @@ All notable changes to the `pinqloq` Go module are documented here. This module 
 NuGet package, the npm package, and the RubyGems gem — all four ship on separate cadences for
 the same platform, and mirror each other's feature set rather than their version numbers.
 
+## Unreleased
+
+**Added:**
+
+- `Options.IngestAddress` sets the address of the server that receives the logs. Set it if your
+  company runs its own Pinqloq server. Leave it `nil` to use the Pinqloq cloud, so cloud users do
+  not need to change anything.
+  - The address must use `http` or `https` and must not have a path. The Pinqloq cloud address must
+    use `https`.
+  - Use `http` only on an internal network that you trust. With `http`, the secret key and the logs
+    are not encrypted on the network.
+  - If the address is not valid, `New` returns an error. This includes a pointer to an empty string.
+    The SDK does not send the logs to the cloud instead.
+
 ## 2.0.1 — 2026-09-18
 
 **Changed:**
